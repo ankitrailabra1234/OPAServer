@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: DOCKERFILE
+    container_name: backend
+    ports:
+      - "5001:5000"
+    depends_on:
+      - opa
+
+  opa:
+    image: openpolicyagent/opa:latest
+    container_name: opa
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "/policy.rego"]
+    volumes:
+      - ./opa/policy.rego:/policy.rego
+    ports:
+      - "8181:8181"
